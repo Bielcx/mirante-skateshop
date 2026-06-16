@@ -8,6 +8,29 @@ body {
   overflow-x: hidden;
 }
 
+/* ── Custom scrollbar ────────────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0a0a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2dd4bf;
+  border-radius: 0;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #14b8a6;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #2dd4bf #0a0a0a;
+}
+
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
