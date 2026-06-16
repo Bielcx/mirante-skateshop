@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react'
+import { useState, useRef } from 'react'
 import { motion, useInView, type Variants } from 'framer-motion'
 import { Button } from '@/components/ui/button'
 import ModelViewer from '@/components/ModelViewer'
@@ -155,7 +155,7 @@ export default function App() {
 
       {/* ── NAV ──────────────────────────────────────────────────────────── */}
       <Navbar>
-        <NavBody className="max-w-6xl px-6 h-16" style={{ minWidth: 0 }}>
+        <NavBody className="max-w-6xl px-6 h-16">
           <a href="#" className="relative z-20 font-black text-xl tracking-[0.15em] uppercase shrink-0" style={{ color: TEAL }}>
             MIRANTE
           </a>
