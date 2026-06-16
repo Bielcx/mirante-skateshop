@@ -1,73 +1,61 @@
-# React + TypeScript + Vite
+# Mirante Skateshop — Landing Page Demo
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A demo landing page built to showcase modern frontend development skills to real skate shops. Designed with a dark street-culture aesthetic, smooth scroll animations, and a 3D interactive skateboard model.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Screenshots
 
-## React Compiler
+> *(Add screenshots here)*
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## Live Demo
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+> *(Deploy link — e.g. Vercel)*
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+---
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## Tech Stack
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+| Layer | Technology |
+|---|---|
+| Framework | React 19 |
+| Language | TypeScript |
+| Bundler | Vite 8 |
+| Styling | Tailwind CSS v4 |
+| Animations | Framer Motion 12 |
+| 3D Rendering | Three.js + React Three Fiber + Drei |
+| Component Libraries | shadcn/ui · React Bits · Aceternity UI |
+| Smooth Scroll | Lenis |
+| Icons | Lucide React · Tabler Icons |
+
+---
+
+## Features
+
+- Interactive 3D skateboard model with mouse parallax and hover rotation
+- Animated brand logo marquee
+- Responsive product grid
+- Scroll-triggered entrance animations on every section
+- Sticky navbar that collapses on scroll
+- Dark grain overlay and ambient glow effects
+- Mobile-first layout
+
+---
+
+## Getting Started
+
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+---
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## About
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+**Desenvolvido por Gabriel Cavalcanti — Dev & Skatista**
+
+- GitHub: [github.com/Bielcx](https://github.com/Bielcx)
+- LinkedIn: [linkedin.com/in/gabrielcavalcanti-dev](https://www.linkedin.com/in/gabrielcavalcanti-dev/)
