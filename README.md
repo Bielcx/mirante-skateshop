@@ -6,13 +6,14 @@ A demo landing page built to showcase modern frontend development skills to real
 
 ## Screenshots
 
-> *(Add screenshots here)*
+> <img width="1899" height="902" alt="image" src="https://github.com/user-attachments/assets/f47a9b03-df83-453f-bd10-f6e7faf5399d" />
+
 
 ---
 
 ## Live Demo
 
-> *(Deploy link — e.g. Vercel)*
+> *(Deploy link — https://mirante-skateshop-2juhbfrs2-bielcxs-projects.vercel.app/)*
 
 ---
 
