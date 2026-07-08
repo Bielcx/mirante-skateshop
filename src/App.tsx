@@ -143,7 +143,7 @@ export default function App() {
   const [menuOpen, setMenuOpen] = useState(false)
 
   return (
-    <div className="min-h-screen bg-[#0a0a0a] text-white overflow-x-hidden">
+    <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
       {/* Grain overlay */}
       <div
         className="pointer-events-none fixed inset-0 z-50 opacity-[0.025]"
@@ -162,14 +162,14 @@ export default function App() {
           </a>
           <NavItems
             items={navLinks}
-            className="text-white/50 hover:text-white"
+            className="text-foreground/50 hover:text-foreground"
           />
           <div className="relative z-20 flex items-center gap-4 shrink-0">
-            <AnimatedThemeToggler className="text-white/40 hover:text-white transition-colors cursor-pointer [&_svg]:size-[18px]" />
-            <a href="#" className="text-white/40 hover:text-white transition-colors">
+            <AnimatedThemeToggler className="text-foreground/40 hover:text-foreground transition-colors cursor-pointer [&_svg]:size-[18px]" />
+            <a href="#" className="text-foreground/40 hover:text-foreground transition-colors">
               <ShoppingCart size={18} />
             </a>
-            <a href="#" className="text-white/40 hover:text-white transition-colors">
+            <a href="#" className="text-foreground/40 hover:text-foreground transition-colors">
               <User size={18} />
             </a>
           </div>
@@ -181,7 +181,7 @@ export default function App() {
               MIRANTE
             </a>
             <div className="flex items-center gap-3">
-              <AnimatedThemeToggler className="text-white/60 hover:text-white transition-colors [&_svg]:size-5" />
+              <AnimatedThemeToggler className="text-foreground/60 hover:text-foreground transition-colors [&_svg]:size-5" />
               <MobileNavToggle isOpen={menuOpen} onClick={() => setMenuOpen(!menuOpen)} />
             </div>
           </MobileNavHeader>
@@ -191,13 +191,13 @@ export default function App() {
                 key={item.name}
                 href={item.link}
                 onClick={() => setMenuOpen(false)}
-                className="w-full py-2 text-sm font-black uppercase tracking-[0.2em] text-white/60 hover:text-white transition-colors"
+                className="w-full py-2 text-sm font-black uppercase tracking-[0.2em] text-foreground/60 hover:text-foreground transition-colors"
               >
                 {item.name}
               </a>
             ))}
-            <div className="w-full pt-4 border-t border-white/10 flex flex-col gap-3">
-              <a href="#" className="flex items-center gap-2 text-sm font-bold uppercase tracking-[0.2em] text-white/60 hover:text-white transition-colors">
+            <div className="w-full pt-4 border-t border-foreground/10 flex flex-col gap-3">
+              <a href="#" className="flex items-center gap-2 text-sm font-bold uppercase tracking-[0.2em] text-foreground/60 hover:text-foreground transition-colors">
                 <ShoppingCart size={16} /> Carrinho
               </a>
               <NavbarButton
@@ -266,7 +266,7 @@ export default function App() {
                 <motion.h1
                   variants={fadeUp}
                   custom={1}
-                  className="font-black uppercase leading-[0.85] tracking-tighter text-white"
+                  className="font-black uppercase leading-[0.85] tracking-tighter text-foreground"
                   style={{ fontSize: 'clamp(2.8rem, 7vw, 4rem)' }}
                 >
                   Mirante
@@ -278,11 +278,11 @@ export default function App() {
                   className="font-black uppercase leading-[0.85] tracking-tighter"
                   style={{ fontSize: 'clamp(3.5rem, 10vw, 7.5rem)', color: TEAL }}
                 >
-                  Skate<span className="text-white/20">shop</span>
+                  Skate<span className="text-foreground/20">shop</span>
                 </motion.h1>
 
                 <motion.div variants={fadeUp} custom={3} className="mt-10 max-w-md">
-                  <p className="text-white/40 text-lg leading-relaxed">
+                  <p className="text-foreground/40 text-lg leading-relaxed">
                     Cultura de rua, produto de qualidade.
                     <br />
                     São Paulo, desde sempre.
@@ -302,7 +302,7 @@ export default function App() {
                   <Button
                     asChild
                     variant="outline"
-                    className="rounded-none h-12 px-8 text-sm font-black uppercase tracking-widest bg-transparent text-white/60 hover:text-white border-white/10 hover:border-white/30 hover:bg-transparent"
+                    className="rounded-none h-12 px-8 text-sm font-black uppercase tracking-widest bg-transparent text-foreground/60 hover:text-foreground border-foreground/10 hover:border-foreground/30 hover:bg-transparent"
                   >
                     <a href="#sobre">Nossa História</a>
                   </Button>
@@ -338,9 +338,9 @@ export default function App() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 1.4, duration: 1 }}
-            className="absolute bottom-10 left-6 flex items-center gap-3 text-white/20 text-[10px] uppercase tracking-[0.3em]"
+            className="absolute bottom-10 left-6 flex items-center gap-3 text-foreground/20 text-[10px] uppercase tracking-[0.3em]"
           >
-            <div className="w-10 h-px bg-white/20" />
+            <div className="w-10 h-px bg-foreground/20" />
             Scroll
           </motion.div>
         </div>
@@ -363,7 +363,7 @@ export default function App() {
       </div>
 
       {/* ── PRODUCTS ─────────────────────────────────────────────────────── */}
-      <section id="produtos" className="border-b" style={{ borderColor: 'rgba(255,255,255,0.04)' }}>
+      <section id="produtos" className="border-b border-foreground/5">
         {/* Section title — outside the scroll stack so it stays fixed above */}
         <div className="pt-28 pb-0 max-w-6xl mx-auto px-6">
           <InViewWrapper>
@@ -380,13 +380,13 @@ export default function App() {
         </div>
 
         <div className="pb-28 pt-12 max-w-6xl mx-auto px-6">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-white/[0.04]">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-foreground/5">
             {products.map((p) => (
               <div
                 key={p.name}
-                className="group flex flex-col bg-[#141414] border border-transparent hover:border-[#2dd4bf]/50 transition-colors duration-300"
+                className="group flex flex-col bg-card border border-transparent hover:border-[#2dd4bf]/50 transition-colors duration-300"
               >
-                <div className="w-full aspect-[4/3] bg-white flex items-center justify-center border-b border-white/[0.04] group-hover:border-[#2dd4bf]/20 transition-colors duration-300 overflow-hidden">
+                <div className="w-full aspect-[4/3] bg-white flex items-center justify-center border-b border-foreground/5 group-hover:border-[#2dd4bf]/20 transition-colors duration-300 overflow-hidden">
                   <img
                     src={p.img}
                     alt={p.name}
@@ -397,17 +397,17 @@ export default function App() {
 
                 {/* info */}
                 <div className="flex flex-col flex-1 p-6 gap-3">
-                  <p className="text-[10px] font-bold uppercase tracking-[0.3em]" style={{ color: 'rgba(255,255,255,0.3)' }}>
+                  <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-foreground/30">
                     {p.brand}
                   </p>
-                  <h3 className="text-white font-black uppercase tracking-tight text-lg leading-tight">
+                  <h3 className="text-foreground font-black uppercase tracking-tight text-lg leading-tight">
                     {p.name}
                   </h3>
                   <p className="font-black text-xl mt-auto pt-4" style={{ color: TEAL }}>
                     {p.price}
                   </p>
                   <button
-                    className="mt-2 w-full py-3 text-xs font-black uppercase tracking-widest border transition-colors duration-300 text-white/50 border-white/10 hover:bg-[#2dd4bf] hover:text-black hover:border-[#2dd4bf]"
+                    className="mt-2 w-full py-3 text-xs font-black uppercase tracking-widest border transition-colors duration-300 text-foreground/50 border-foreground/10 hover:bg-[#2dd4bf] hover:text-black hover:border-[#2dd4bf]"
                   >
                     Adicionar ao Carrinho
                   </button>
@@ -419,7 +419,7 @@ export default function App() {
       </section>
 
       {/* ── ABOUT ────────────────────────────────────────────────────────── */}
-      <section id="sobre" className="py-28 border-b" style={{ borderColor: 'rgba(255,255,255,0.04)' }}>
+      <section id="sobre" className="py-28 border-b border-foreground/5">
         <div className="max-w-6xl mx-auto px-6">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 xl:gap-24 items-center">
             <InViewWrapper variants={slideLeft}>
@@ -433,7 +433,7 @@ export default function App() {
                 <br />
                 Feita pra durar.
               </h2>
-              <div className="space-y-5 text-white/40 leading-relaxed text-[0.95rem]">
+              <div className="space-y-5 text-foreground/40 leading-relaxed text-[0.95rem]">
                 <p>
                   A Mirante Skateshop nasceu da necessidade. Numa cidade que não para, criamos um espaço onde a galera
                   do skate pode encontrar produto de qualidade sem precisar sair da quebrada.
@@ -447,7 +447,7 @@ export default function App() {
                 </p>
               </div>
 
-              <div className="mt-10 pt-8 border-t" style={{ borderColor: 'rgba(255,255,255,0.06)' }}>
+              <div className="mt-10 pt-8 border-t border-foreground/10">
                 <blockquote
                   className="text-xl font-black uppercase tracking-tight italic leading-snug"
                   style={{ color: TEAL }}
@@ -460,31 +460,30 @@ export default function App() {
             </InViewWrapper>
 
             <InViewWrapper variants={slideRight}>
-              <div className="grid grid-cols-2 gap-px" style={{ backgroundColor: 'rgba(255,255,255,0.06)' }}>
+              <div className="grid grid-cols-2 gap-px bg-foreground/10">
                 {stats.map((stat) => (
-                  <div key={stat.label} className="bg-[#0a0a0a] p-8 flex flex-col gap-3">
+                  <div key={stat.label} className="bg-background p-8 flex flex-col gap-3">
                     <span
                       className="font-black leading-none"
                       style={{ fontSize: 'clamp(2rem, 5vw, 3rem)', color: TEAL }}
                     >
                       {stat.num}
                     </span>
-                    <span className="text-white/30 text-xs uppercase tracking-[0.2em] font-bold">{stat.label}</span>
+                    <span className="text-foreground/30 text-xs uppercase tracking-[0.2em] font-bold">{stat.label}</span>
                   </div>
                 ))}
               </div>
 
               <div
-                className="mt-px p-8 flex flex-col gap-3"
-                style={{ backgroundColor: '#0d0d0d', border: `1px solid ${TEAL}10` }}
+                className="mt-px p-8 flex flex-col gap-3 bg-card"
+                style={{ border: `1px solid ${TEAL}10` }}
               >
-                <span className="text-white/20 text-xs uppercase tracking-widest font-bold">Parceiros</span>
+                <span className="text-foreground/20 text-xs uppercase tracking-widest font-bold">Parceiros</span>
                 <div className="flex flex-wrap gap-3 mt-2">
                   {['Independent', 'Vans', 'Spitfire', 'Bones', 'Nike SB', 'Thunder', 'Emerica', 'Lakai'].map((brand) => (
                     <span
                       key={brand}
-                      className="text-xs font-bold uppercase tracking-wider text-white/30 border px-2 py-1"
-                      style={{ borderColor: 'rgba(255,255,255,0.06)' }}
+                      className="text-xs font-bold uppercase tracking-wider text-foreground/30 border border-foreground/10 px-2 py-1"
                     >
                       {brand}
                     </span>
@@ -511,14 +510,14 @@ export default function App() {
             </h2>
           </InViewWrapper>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-px" style={{ backgroundColor: 'rgba(255,255,255,0.04)' }}>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-px bg-foreground/5">
             {/* Address */}
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-              className="bg-[#0a0a0a] p-10 flex flex-col gap-8"
+              className="bg-background p-10 flex flex-col gap-8"
             >
               <div className="flex items-start gap-5">
                 <div
@@ -529,7 +528,7 @@ export default function App() {
                 </div>
                 <div>
                   <p className="font-bold text-base mb-2 uppercase tracking-wider text-sm">Endereço</p>
-                  <p className="text-white/40 leading-relaxed text-sm">
+                  <p className="text-foreground/40 leading-relaxed text-sm">
                     Rua Augusta, 1234 — Consolação
                     <br />
                     São Paulo — SP, 01304-001
@@ -548,7 +547,7 @@ export default function App() {
                 </div>
                 <div>
                   <p className="font-bold text-base mb-2 uppercase tracking-wider text-sm">Telefone</p>
-                  <p className="text-white/40 text-sm">(11) 99999-0000</p>
+                  <p className="text-foreground/40 text-sm">(11) 99999-0000</p>
                 </div>
               </div>
 
@@ -561,7 +560,7 @@ export default function App() {
                 </div>
                 <div>
                   <p className="font-bold text-base mb-2 uppercase tracking-wider text-sm">E-mail</p>
-                  <p className="text-white/40 text-sm">contato@miranteskate.com.br</p>
+                  <p className="text-foreground/40 text-sm">contato@miranteskate.com.br</p>
                 </div>
               </div>
             </motion.div>
@@ -572,7 +571,7 @@ export default function App() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.65, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-              className="bg-[#0a0a0a] p-10"
+              className="bg-background p-10"
             >
               <div className="flex items-center gap-4 mb-8">
                 <div
@@ -585,21 +584,18 @@ export default function App() {
               </div>
 
               <div className="space-y-0">
-                {hours.map((item, i) => (
+                {hours.map((item) => (
                   <div
                     key={item.day}
-                    className="flex justify-between items-center py-4"
-                    style={{
-                      borderBottom: i < hours.length - 1 ? '1px solid rgba(255,255,255,0.05)' : 'none',
-                    }}
+                    className="flex justify-between items-center py-4 border-b border-foreground/10 last:border-b-0"
                   >
-                    <span className="text-white/35 text-sm">{item.day}</span>
-                    <span className="text-white text-sm font-bold tabular-nums">{item.time}</span>
+                    <span className="text-foreground/35 text-sm">{item.day}</span>
+                    <span className="text-foreground text-sm font-bold tabular-nums">{item.time}</span>
                   </div>
                 ))}
               </div>
 
-              <div className="mt-8 pt-8 border-t" style={{ borderColor: 'rgba(255,255,255,0.05)' }}>
+              <div className="mt-8 pt-8 border-t border-foreground/10">
                 <a
                   href="https://instagram.com"
                   target="_blank"
@@ -620,8 +616,8 @@ export default function App() {
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.9, delay: 0.2 }}
-            className="relative mt-px overflow-hidden"
-            style={{ aspectRatio: '16 / 4', backgroundColor: '#0d0d0d', borderTop: `1px solid rgba(255,255,255,0.03)` }}
+            className="relative mt-px overflow-hidden bg-card border-t border-foreground/5"
+            style={{ aspectRatio: '16 / 4' }}
           >
             <div
               className="absolute inset-0"
@@ -630,7 +626,7 @@ export default function App() {
                 backgroundSize: '48px 48px',
               }}
             />
-            <div className="absolute inset-0 flex items-center justify-center gap-3 text-white/15 text-xs uppercase tracking-[0.4em]">
+            <div className="absolute inset-0 flex items-center justify-center gap-3 text-foreground/15 text-xs uppercase tracking-[0.4em]">
               <MapPin size={14} style={{ color: TEAL }} />
               São Paulo, SP — Consolação
             </div>
@@ -639,10 +635,10 @@ export default function App() {
       </section>
 
       {/* ── FOOTER ───────────────────────────────────────────────────────── */}
-      <footer className="border-t py-10" style={{ borderColor: 'rgba(255,255,255,0.05)' }}>
+      <footer className="border-t border-foreground/10 py-10">
         <div className="max-w-6xl mx-auto px-6">
           <div className="flex flex-col sm:flex-row items-center justify-between gap-6">
-            <p className="text-white/30 text-xs uppercase tracking-wider">
+            <p className="text-foreground/30 text-xs uppercase tracking-wider">
               Site desenvolvido por{' '}
               <span className="font-bold" style={{ color: TEAL }}>Gabriel</span>
               {' '}— Dev &amp; Skatista
@@ -670,8 +666,7 @@ export default function App() {
           </div>
 
           <p
-            className="mt-8 pt-6 border-t text-center text-white/15 text-xs uppercase tracking-wider"
-            style={{ borderColor: 'rgba(255,255,255,0.05)' }}
+            className="mt-8 pt-6 border-t border-foreground/10 text-center text-foreground/15 text-xs uppercase tracking-wider"
           >
             © 2025 Mirante Skateshop. Todos os direitos reservados.
           </p>

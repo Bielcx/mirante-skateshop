@@ -104,7 +104,7 @@ export const NavBody = ({ children, className, visible }: NavBodyProps) => {
       }}
       className={cn(
         "relative z-[60] mx-auto hidden w-full max-w-7xl flex-row items-center justify-between self-start rounded-none bg-transparent px-4 py-2 lg:flex dark:bg-transparent",
-        visible && "bg-[#0a0a0a]/90 backdrop-blur-md border-b border-[#2dd4bf]/10",
+        visible && "bg-background/90 backdrop-blur-md border-b border-[#2dd4bf]/10",
         className,
       )}
     >
@@ -164,7 +164,7 @@ export const MobileNav = ({ children, className, visible }: MobileNavProps) => {
       }}
       className={cn(
         "relative z-50 mx-auto flex w-full max-w-[calc(100vw-2rem)] flex-col items-center justify-between bg-transparent px-0 py-2 lg:hidden",
-        visible && "bg-[#0a0a0a]/90 backdrop-blur-md",
+        visible && "bg-background/90 backdrop-blur-md",
         className,
       )}
     >
@@ -203,7 +203,7 @@ export const MobileNavMenu = ({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           className={cn(
-            "absolute inset-x-0 top-16 z-50 flex w-full flex-col items-start justify-start gap-4 rounded-none bg-[#0a0a0a] border-t border-[#2dd4bf]/10 px-4 py-8",
+            "absolute inset-x-0 top-16 z-50 flex w-full flex-col items-start justify-start gap-4 rounded-none bg-background border-t border-[#2dd4bf]/10 px-4 py-8",
             className,
           )}
         >
@@ -222,9 +222,9 @@ export const MobileNavToggle = ({
   onClick: () => void;
 }) => {
   return isOpen ? (
-    <X className="text-white" onClick={onClick} />
+    <X className="text-foreground" onClick={onClick} />
   ) : (
-    <Menu className="text-white" onClick={onClick} />
+    <Menu className="text-foreground" onClick={onClick} />
   );
 };
 

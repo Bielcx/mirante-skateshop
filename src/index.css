@@ -20,7 +20,7 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #0a0a0a;
+  background: var(--background);
 }
 
 ::-webkit-scrollbar-thumb {
@@ -34,7 +34,7 @@ body {
 
 * {
   scrollbar-width: thin;
-  scrollbar-color: #2dd4bf #0a0a0a;
+  scrollbar-color: #2dd4bf var(--background);
 }
 
 @custom-variant dark (&:is(.dark *));
@@ -83,7 +83,7 @@ body {
 }
 
 :root {
-    --background: oklch(1 0 0);
+    --background: oklch(0.975 0 0);
     --foreground: oklch(0.145 0 0);
     --card: oklch(1 0 0);
     --card-foreground: oklch(0.145 0 0);
@@ -118,9 +118,10 @@ body {
 }
 
 .dark {
-    --background: oklch(0.145 0 0);
-    --foreground: oklch(0.985 0 0);
-    --card: oklch(0.205 0 0);
+    /* matched to the original hardcoded palette: page #0a0a0a, cards #141414 */
+    --background: #0a0a0a;
+    --foreground: #ffffff;
+    --card: #141414;
     --card-foreground: oklch(0.985 0 0);
     --popover: oklch(0.205 0 0);
     --popover-foreground: oklch(0.985 0 0);
