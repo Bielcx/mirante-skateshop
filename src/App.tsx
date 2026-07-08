@@ -46,12 +46,12 @@ function LinkedinIcon({ size = 16 }: { size?: number }) {
 const TEAL = '#2dd4bf'
 
 const products = [
-  { name: 'Shape Baker 8.0', brand: 'Baker Skateboards', price: 'R$ 350' },
-  { name: 'Truck Independent 149', brand: 'Independent Trucks', price: 'R$ 280' },
-  { name: 'Roda Spitfire 52mm', brand: 'Spitfire Wheels', price: 'R$ 180' },
-  { name: 'Tênis Reynolds', brand: 'Emerica', price: 'R$ 420' },
-  { name: 'Camiseta Mirante', brand: 'Mirante Skateshop', price: 'R$ 89' },
-  { name: 'Grip Jessup', brand: 'Jessup', price: 'R$ 25' },
+  { name: 'Shape Baker 8.0', brand: 'Baker Skateboards', price: 'R$ 350', img: '/products/shape-baker.jpg' },
+  { name: 'Truck Independent 149', brand: 'Independent Trucks', price: 'R$ 280', img: '/products/truck-independent.png' },
+  { name: 'Roda Spitfire 52mm', brand: 'Spitfire Wheels', price: 'R$ 180', img: '/products/roda-spitfire.jpg' },
+  { name: 'Tênis Reynolds', brand: 'Emerica', price: 'R$ 420', img: '/products/tenis-reynolds.jpg' },
+  { name: 'Camiseta Mirante', brand: 'Mirante Skateshop', price: 'R$ 89', img: '/products/camiseta.png' },
+  { name: 'Grip Jessup', brand: 'Jessup', price: 'R$ 25', img: '/products/grip-jessup.png' },
 ]
 
 const brands = [
@@ -386,13 +386,12 @@ export default function App() {
                 key={p.name}
                 className="group flex flex-col bg-[#141414] border border-transparent hover:border-[#2dd4bf]/50 transition-colors duration-300"
               >
-                {/* placeholder image */}
-                <div
-                  className="w-full aspect-[4/3] bg-[#0d0d0d] flex items-center justify-center border-b border-white/[0.04] group-hover:border-[#2dd4bf]/20 transition-colors duration-300"
-                >
-                  <div
-                    className="w-16 h-16 border"
-                    style={{ borderColor: `${TEAL}30` }}
+                <div className="w-full aspect-[4/3] bg-white flex items-center justify-center border-b border-white/[0.04] group-hover:border-[#2dd4bf]/20 transition-colors duration-300 overflow-hidden">
+                  <img
+                    src={p.img}
+                    alt={p.name}
+                    loading="lazy"
+                    className="w-full h-full object-contain p-4 group-hover:scale-105 transition-transform duration-300"
                   />
                 </div>
 
