@@ -1,43 +1,25 @@
 import { type FC, Suspense, useRef, useLayoutEffect, useEffect, useMemo } from 'react';
 import { Canvas, useFrame, useThree, invalidate } from '@react-three/fiber';
-import { OrbitControls, useGLTF, useFBX, useProgress, Html, Environment, ContactShadows } from '@react-three/drei';
+import { OrbitControls, useGLTF, useProgress, Html, Environment, ContactShadows } from '@react-three/drei';
 import * as THREE from 'three';
 
 const isMeshObject = (object: THREE.Object3D): object is THREE.Mesh => {
   return 'isMesh' in object && object.isMesh === true;
 };
 
-const isLightObject = (object: THREE.Object3D): object is THREE.Light => {
-  return 'isLight' in object && object.isLight === true;
-};
-
+// ponytail: trimmed to this app's single call site — FBX support, screenshot
+// capture, fadeIn, autoFrame and per-light knobs removed; restore from git if needed
 export interface ViewerProps {
   url: string;
   width?: number | string;
   height?: number | string;
   modelXOffset?: number;
-  modelYOffset?: number;
-  defaultRotationX?: number;
-  defaultRotationY?: number;
   defaultZoom?: number;
   minZoomDistance?: number;
   maxZoomDistance?: number;
-  enableMouseParallax?: boolean;
-  enableManualRotation?: boolean;
-  enableHoverRotation?: boolean;
-  enableManualZoom?: boolean;
-  ambientIntensity?: number;
-  keyLightIntensity?: number;
-  fillLightIntensity?: number;
-  rimLightIntensity?: number;
   environmentPreset?: 'city' | 'sunset' | 'night' | 'dawn' | 'studio' | 'apartment' | 'forest' | 'park' | 'none';
-  autoFrame?: boolean;
-  placeholderSrc?: string;
-  showScreenshotButton?: boolean;
-  fadeIn?: boolean;
   autoRotate?: boolean;
   autoRotateSpeed?: number;
-  onModelLoaded?: () => void;
 }
 
 const isTouch = typeof window !== 'undefined' && ('ontouchstart' in window || navigator.maxTouchPoints > 0);
@@ -49,27 +31,15 @@ const PARALLAX_MAG = 0.05;
 const PARALLAX_EASE = 0.12;
 const HOVER_MAG = deg2rad(6);
 const HOVER_EASE = 0.15;
+const INIT_YAW = deg2rad(-50);
+const INIT_PITCH = deg2rad(20);
 
-const Loader: FC<{ placeholderSrc?: string }> = ({ placeholderSrc }) => {
-  const { progress, active } = useProgress();
-  if (!active && placeholderSrc) return null;
-  return (
-    <Html center>
-      {placeholderSrc ? (
-        <img src={placeholderSrc} width={128} height={128} style={{ filter: 'blur(8px)', borderRadius: 8 }} />
-      ) : (
-        `${Math.round(progress)} %`
-      )}
-    </Html>
-  );
+const Loader: FC = () => {
+  const { progress } = useProgress();
+  return <Html center>{`${Math.round(progress)} %`}</Html>;
 };
 
-const DesktopControls: FC<{
-  pivot: THREE.Vector3;
-  min: number;
-  max: number;
-  zoomEnabled: boolean;
-}> = ({ pivot, min, max, zoomEnabled }) => {
+const DesktopControls: FC<{ pivot: THREE.Vector3; min: number; max: number }> = ({ pivot, min, max }) => {
   const ref = useRef<any>(null);
   useFrame(() => ref.current?.target.copy(pivot));
   return (
@@ -78,7 +48,7 @@ const DesktopControls: FC<{
       makeDefault
       enablePan={false}
       enableRotate={false}
-      enableZoom={zoomEnabled}
+      enableZoom
       minDistance={min}
       maxDistance={max}
     />
@@ -88,42 +58,14 @@ const DesktopControls: FC<{
 interface ModelInnerProps {
   url: string;
   xOff: number;
-  yOff: number;
   pivot: THREE.Vector3;
-  initYaw: number;
-  initPitch: number;
   minZoom: number;
   maxZoom: number;
-  enableMouseParallax: boolean;
-  enableManualRotation: boolean;
-  enableHoverRotation: boolean;
-  enableManualZoom: boolean;
-  autoFrame: boolean;
-  fadeIn: boolean;
   autoRotate: boolean;
   autoRotateSpeed: number;
-  onLoaded?: () => void;
 }
 
-const ModelInner: FC<ModelInnerProps> = ({
-  url,
-  xOff,
-  yOff,
-  pivot,
-  initYaw,
-  initPitch,
-  minZoom,
-  maxZoom,
-  enableMouseParallax,
-  enableManualRotation,
-  enableHoverRotation,
-  enableManualZoom,
-  autoFrame,
-  fadeIn,
-  autoRotate,
-  autoRotateSpeed,
-  onLoaded
-}) => {
+const ModelInner: FC<ModelInnerProps> = ({ url, xOff, pivot, minZoom, maxZoom, autoRotate, autoRotateSpeed }) => {
   const outer = useRef<THREE.Group>(null!);
   const inner = useRef<THREE.Group>(null!);
   const { camera, gl } = useThree();
@@ -134,17 +76,10 @@ const ModelInner: FC<ModelInnerProps> = ({
   const tHov = useRef({ x: 0, y: 0 });
   const cHov = useRef({ x: 0, y: 0 });
 
-  const ext = useMemo(() => url.split('.').pop()!.toLowerCase(), [url]);
-  const content = useMemo<THREE.Object3D | null>(() => {
-    if (ext === 'glb' || ext === 'gltf') return useGLTF(url).scene.clone();
-    if (ext === 'fbx') return useFBX(url).clone();
-    console.error('Unsupported format:', ext);
-    return null;
-  }, [url, ext]);
+  const content = useMemo(() => useGLTF(url).scene.clone(), [url]);
 
   const pivotW = useRef(new THREE.Vector3());
   useLayoutEffect(() => {
-    if (!content) return;
     const g = inner.current;
     g.updateWorldMatrix(true, true);
 
@@ -157,56 +92,16 @@ const ModelInner: FC<ModelInnerProps> = ({
       if (isMeshObject(o)) {
         o.castShadow = true;
         o.receiveShadow = true;
-        if (fadeIn) {
-          const materials = Array.isArray(o.material) ? o.material : [o.material];
-          materials.forEach(material => {
-            material.transparent = true;
-            material.opacity = 0;
-          });
-        }
       }
     });
 
     g.getWorldPosition(pivotW.current);
     pivot.copy(pivotW.current);
-    outer.current.rotation.set(initPitch, initYaw, 0);
-
-    if (autoFrame && (camera as THREE.PerspectiveCamera).isPerspectiveCamera) {
-      const persp = camera as THREE.PerspectiveCamera;
-      const fitR = sphere.radius * s;
-      const d = (fitR * 1.2) / Math.sin((persp.fov * Math.PI) / 180 / 2);
-      persp.position.set(pivotW.current.x, pivotW.current.y, pivotW.current.z + d);
-      persp.near = d / 10;
-      persp.far = d * 10;
-      persp.updateProjectionMatrix();
-    }
-
-    /* optional fade-in */
-    if (fadeIn) {
-      let t = 0;
-      const id = setInterval(() => {
-        t += 0.05;
-        const v = Math.min(t, 1);
-        g.traverse((o: THREE.Object3D) => {
-          if (isMeshObject(o)) {
-            const materials = Array.isArray(o.material) ? o.material : [o.material];
-            materials.forEach(material => {
-              material.opacity = v;
-            });
-          }
-        });
-        invalidate();
-        if (v === 1) {
-          clearInterval(id);
-          onLoaded?.();
-        }
-      }, 16);
-      return () => clearInterval(id);
-    } else onLoaded?.();
+    outer.current.rotation.set(INIT_PITCH, INIT_YAW, 0);
   }, [content]);
 
   useEffect(() => {
-    if (!enableManualRotation || isTouch) return;
+    if (isTouch) return;
     const el = gl.domElement;
     let drag = false;
     let lx = 0,
@@ -237,7 +132,7 @@ const ModelInner: FC<ModelInnerProps> = ({
       el.removeEventListener('pointermove', move);
       window.removeEventListener('pointerup', up);
     };
-  }, [gl, enableManualRotation]);
+  }, [gl]);
 
   useEffect(() => {
     if (!isTouch) return;
@@ -259,7 +154,7 @@ const ModelInner: FC<ModelInnerProps> = ({
         mode = 'decide';
         sx = lx = e.clientX;
         sy = ly = e.clientY;
-      } else if (pts.size === 2 && enableManualZoom) {
+      } else if (pts.size === 2) {
         mode = 'pinch';
         const [p1, p2] = [...pts.values()];
         startDist = Math.hypot(p1.x - p2.x, p1.y - p2.y);
@@ -279,7 +174,7 @@ const ModelInner: FC<ModelInnerProps> = ({
         const dx = e.clientX - sx;
         const dy = e.clientY - sy;
         if (Math.abs(dx) > DECIDE || Math.abs(dy) > DECIDE) {
-          if (enableManualRotation && Math.abs(dx) > Math.abs(dy)) {
+          if (Math.abs(dx) > Math.abs(dy)) {
             mode = 'rotate';
             el.setPointerCapture(e.pointerId);
           } else {
@@ -325,7 +220,7 @@ const ModelInner: FC<ModelInnerProps> = ({
       window.removeEventListener('pointerup', up);
       window.removeEventListener('pointercancel', up);
     };
-  }, [gl, enableManualRotation, enableManualZoom, minZoom, maxZoom]);
+  }, [gl, minZoom, maxZoom]);
 
   useEffect(() => {
     if (isTouch) return;
@@ -333,13 +228,13 @@ const ModelInner: FC<ModelInnerProps> = ({
       if (e.pointerType !== 'mouse') return;
       const nx = (e.clientX / window.innerWidth) * 2 - 1;
       const ny = (e.clientY / window.innerHeight) * 2 - 1;
-      if (enableMouseParallax) tPar.current = { x: -nx * PARALLAX_MAG, y: -ny * PARALLAX_MAG };
-      if (enableHoverRotation) tHov.current = { x: ny * HOVER_MAG, y: nx * HOVER_MAG };
+      tPar.current = { x: -nx * PARALLAX_MAG, y: -ny * PARALLAX_MAG };
+      tHov.current = { x: ny * HOVER_MAG, y: nx * HOVER_MAG };
       invalidate();
     };
     window.addEventListener('pointermove', mm);
     return () => window.removeEventListener('pointermove', mm);
-  }, [enableMouseParallax, enableHoverRotation]);
+  }, []);
 
   useFrame((_, dt) => {
     let need = false;
@@ -352,7 +247,7 @@ const ModelInner: FC<ModelInnerProps> = ({
 
     const ndc = pivotW.current.clone().project(camera);
     ndc.x += xOff + cPar.current.x;
-    ndc.y += yOff + cPar.current.y;
+    ndc.y += cPar.current.y;
     outer.current.position.copy(ndc.unproject(camera));
 
     outer.current.rotation.x += cHov.current.x - phx;
@@ -380,7 +275,6 @@ const ModelInner: FC<ModelInnerProps> = ({
     if (need) invalidate();
   });
 
-  if (!content) return null;
   return (
     <group ref={outer}>
       <group ref={inner}>
@@ -395,101 +289,23 @@ const ModelViewer: FC<ViewerProps> = ({
   width = 400,
   height = 400,
   modelXOffset = 0,
-  modelYOffset = 0,
-  defaultRotationX = -50,
-  defaultRotationY = 20,
   defaultZoom = 0.5,
   minZoomDistance = 0.5,
   maxZoomDistance = 10,
-  enableMouseParallax = true,
-  enableManualRotation = true,
-  enableHoverRotation = true,
-  enableManualZoom = true,
-  ambientIntensity = 0.3,
-  keyLightIntensity = 1,
-  fillLightIntensity = 0.5,
-  rimLightIntensity = 0.8,
   environmentPreset = 'forest',
-  autoFrame = false,
-  placeholderSrc,
-  showScreenshotButton = true,
-  fadeIn = false,
   autoRotate = false,
-  autoRotateSpeed = 0.35,
-  onModelLoaded
+  autoRotateSpeed = 0.35
 }) => {
   useEffect(() => void useGLTF.preload(url), [url]);
   const pivot = useRef(new THREE.Vector3()).current;
-  const contactRef = useRef<THREE.Mesh>(null);
-  const rendererRef = useRef<THREE.WebGLRenderer>(null);
-  const sceneRef = useRef<THREE.Scene>(null);
-  const cameraRef = useRef<THREE.Camera>(null);
-
-  const initYaw = deg2rad(defaultRotationX);
-  const initPitch = deg2rad(defaultRotationY);
   const camZ = Math.min(Math.max(defaultZoom, minZoomDistance), maxZoomDistance);
 
-  const capture = () => {
-    const g = rendererRef.current,
-      s = sceneRef.current,
-      c = cameraRef.current;
-    if (!g || !s || !c) return;
-    g.shadowMap.enabled = false;
-    const tmp: { l: THREE.Light; cast: boolean }[] = [];
-    s.traverse((o: THREE.Object3D) => {
-      if (isLightObject(o)) {
-        tmp.push({ l: o, cast: o.castShadow });
-        o.castShadow = false;
-      }
-    });
-    if (contactRef.current) contactRef.current.visible = false;
-    g.render(s, c);
-    const urlPNG = g.domElement.toDataURL('image/png');
-    const a = document.createElement('a');
-    a.download = 'model.png';
-    a.href = urlPNG;
-    a.click();
-    g.shadowMap.enabled = true;
-    tmp.forEach(({ l, cast }) => (l.castShadow = cast));
-    if (contactRef.current) contactRef.current.visible = true;
-    invalidate();
-  };
-
   return (
-    <div
-      style={{
-        width,
-        height,
-        position: 'relative',
-        touchAction: 'pan-y pinch-zoom'
-      }}
-    >
-      {showScreenshotButton && (
-        <button
-          onClick={capture}
-          style={{
-            position: 'absolute',
-            border: '1px solid #fff',
-            right: 16,
-            top: 16,
-            zIndex: 10,
-            cursor: 'pointer',
-            padding: '8px 16px',
-            borderRadius: 10
-          }}
-        >
-          Take Screenshot
-        </button>
-      )}
-
+    <div style={{ width, height, position: 'relative', touchAction: 'pan-y pinch-zoom' }}>
       <Canvas
         shadows
         frameloop="demand"
-        gl={{ preserveDrawingBuffer: true }}
-        onCreated={({ gl, scene, camera }) => {
-          rendererRef.current = gl;
-          sceneRef.current = scene;
-          cameraRef.current = camera;
+        onCreated={({ gl }) => {
           gl.toneMapping = THREE.ACESFilmicToneMapping;
           gl.outputColorSpace = THREE.SRGBColorSpace;
         }}
@@ -498,38 +314,26 @@ const ModelViewer: FC<ViewerProps> = ({
       >
         {environmentPreset !== 'none' && <Environment preset={environmentPreset as any} background={false} />}
 
-        <ambientLight intensity={ambientIntensity} />
-        <directionalLight position={[5, 5, 5]} intensity={keyLightIntensity} castShadow />
-        <directionalLight position={[-5, 2, 5]} intensity={fillLightIntensity} />
-        <directionalLight position={[0, 4, -5]} intensity={rimLightIntensity} />
+        <ambientLight intensity={0.3} />
+        <directionalLight position={[5, 5, 5]} intensity={1} castShadow />
+        <directionalLight position={[-5, 2, 5]} intensity={0.5} />
+        <directionalLight position={[0, 4, -5]} intensity={0.8} />
 
-        <ContactShadows ref={contactRef as any} position={[0, -0.5, 0]} opacity={0.35} scale={10} blur={2} />
+        <ContactShadows position={[0, -0.5, 0]} opacity={0.35} scale={10} blur={2} />
 
-        <Suspense fallback={<Loader placeholderSrc={placeholderSrc} />}>
+        <Suspense fallback={<Loader />}>
           <ModelInner
             url={url}
             xOff={modelXOffset}
-            yOff={modelYOffset}
             pivot={pivot}
-            initYaw={initYaw}
-            initPitch={initPitch}
             minZoom={minZoomDistance}
             maxZoom={maxZoomDistance}
-            enableMouseParallax={enableMouseParallax}
-            enableManualRotation={enableManualRotation}
-            enableHoverRotation={enableHoverRotation}
-            enableManualZoom={enableManualZoom}
-            autoFrame={autoFrame}
-            fadeIn={fadeIn}
             autoRotate={autoRotate}
             autoRotateSpeed={autoRotateSpeed}
-            onLoaded={onModelLoaded}
           />
         </Suspense>
 
-        {!isTouch && (
-          <DesktopControls pivot={pivot} min={minZoomDistance} max={maxZoomDistance} zoomEnabled={enableManualZoom} />
-        )}
+        {!isTouch && <DesktopControls pivot={pivot} min={minZoomDistance} max={maxZoomDistance} />}
       </Canvas>
     </div>
   );

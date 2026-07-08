@@ -1,6 +1,7 @@
 import { useState, useRef } from 'react'
 import { motion, useInView, type Variants } from 'framer-motion'
 import { Button } from '@/components/ui/button'
+import { AnimatedThemeToggler } from '@/components/ui/animated-theme-toggler'
 import ModelViewer from '@/components/ModelViewer'
 import { MapPin, Clock, Phone, ArrowRight, Mail, ShoppingCart, User } from 'lucide-react'
 import {
@@ -164,6 +165,7 @@ export default function App() {
             className="text-white/50 hover:text-white"
           />
           <div className="relative z-20 flex items-center gap-4 shrink-0">
+            <AnimatedThemeToggler className="text-white/40 hover:text-white transition-colors cursor-pointer [&_svg]:size-[18px]" />
             <a href="#" className="text-white/40 hover:text-white transition-colors">
               <ShoppingCart size={18} />
             </a>
@@ -178,7 +180,10 @@ export default function App() {
             <a href="#" className="font-black text-xl tracking-[0.15em] uppercase" style={{ color: TEAL }}>
               MIRANTE
             </a>
-            <MobileNavToggle isOpen={menuOpen} onClick={() => setMenuOpen(!menuOpen)} />
+            <div className="flex items-center gap-3">
+              <AnimatedThemeToggler className="text-white/60 hover:text-white transition-colors [&_svg]:size-5" />
+              <MobileNavToggle isOpen={menuOpen} onClick={() => setMenuOpen(!menuOpen)} />
+            </div>
           </MobileNavHeader>
           <MobileNavMenu isOpen={menuOpen} onClose={() => setMenuOpen(false)}>
             {navLinks.map((item) => (
@@ -317,15 +322,10 @@ export default function App() {
                   url="/skateboard_01.glb"
                   width="100%"
                   height={600}
-                  enableMouseParallax
-                  enableHoverRotation
                   environmentPreset="city"
-                  fadeIn={false}
                   autoRotate={true}
                   autoRotateSpeed={0.3}
-                  showScreenshotButton={false}
                   defaultZoom={3.5}
-                  autoFrame={false}
                   minZoomDistance={2}
                   maxZoomDistance={8}
                   modelXOffset={-0.1}
